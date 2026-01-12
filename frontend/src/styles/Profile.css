@@ -1,0 +1,116 @@
+.profile-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.profile-page h1 {
+  margin-bottom: 30px;
+}
+
+.profile-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+}
+
+.profile-info {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  height: fit-content;
+}
+
+.info-card {
+  background-color: white;
+}
+
+.info-card h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-row .label {
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.info-row .value {
+  color: #333;
+}
+
+.info-row:last-of-type {
+  border-bottom: none;
+}
+
+.orders-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.orders-section h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+.no-orders {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table thead {
+  background-color: #f5f5f5;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.orders-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.orders-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e0e0e0;
+  color: #666;
+  font-size: 14px;
+}
+
+.orders-table tr:hover {
+  background-color: #f9f9f9;
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+  }
+
+  .orders-table {
+    font-size: 12px;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 8px;
+  }
+}

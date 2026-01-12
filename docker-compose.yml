@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: pizza_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: pizza_online
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./pizza.sql:/docker-entrypoint-initdb.d/pizza.sql
+      - mysql_data:/var/lib/mysql
+    networks:
+      - pizza-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pizza_backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: pizza_online
+      PORT: 3000
+      JWT_SECRET: pizza-secret-key-change-in-production
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mysql
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - pizza-network
+    command: npm run dev
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pizza_frontend
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000/api
+      VITE_SOCKET_URL: http://localhost:3000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - pizza-network
+
+volumes:
+  mysql_data:
+
+networks:
+  pizza-network:
+    driver: bridge
